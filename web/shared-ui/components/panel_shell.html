@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex flex-col lg:flex-row gap-6">
+    <aside class="lg:w-64 shrink-0">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sticky top-20">
+        <div class="pb-4 mb-4 border-b border-slate-100">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-gold">{% block panel_badge %}Portal{% endblock %}</p>
+          <p class="text-base font-bold text-brand-navy truncate mt-0.5">{{ request.user.get_full_name|default:request.user.username }}</p>
+          <p class="text-xs text-slate-500 capitalize">Role: {{ request.user.role }}</p>
+        </div>
+        <nav class="space-y-1 text-sm font-medium" aria-label="Dashboard Navigation">
+          {% block panel_nav %}{% endblock %}
+        </nav>
+      </div>
+    </aside>
+
+    <section class="flex-1 min-w-0">
+      {% block panel_content %}{% endblock %}
+    </section>
+  </div>
+</div>
+{% endblock %}

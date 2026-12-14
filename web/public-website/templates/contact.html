@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us – LongDriveGo{% endblock %}
+
+{% block content %}
+<section class="bg-brand-navy text-white py-12">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="text-xs font-semibold uppercase tracking-wider text-amber-200 mb-1">Support</p>
+    <h1 class="text-3xl font-extrabold">Contact LongDriveGo</h1>
+    <p class="text-slate-200 mt-2 text-sm sm:text-base">Questions about bookings, corporate fleets, or hub operations? Reach out below.</p>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+    <div class="md:col-span-5 space-y-4">
+      <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+        <h2 class="text-lg font-bold text-brand-navy mb-2">Customer Assistance</h2>
+        <p class="text-sm text-slate-600">Support Hours: Daily, 6:00 AM – 11:00 PM IST</p>
+        <p class="text-sm text-slate-600 mt-2">Email: support@longdrivego.local</p>
+        <p class="text-sm text-slate-600 mt-1">Helpline: +91 8000-450-120</p>
+      </div>
+    </div>
+
+    <div class="md:col-span-7">
+      <form id="contact-form" class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <h2 class="text-lg font-bold text-brand-navy">Send an Inquiry</h2>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Full Name</label>
+          <input id="contact-name" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Email Address</label>
+          <input id="contact-email" type="email" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Subject</label>
+          <input id="contact-subject" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Message</label>
+          <textarea id="contact-message" rows="4" required minlength="10" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy"></textarea>
+        </div>
+        <button type="submit" class="px-6 py-2.5 rounded-lg bg-brand-rust hover:bg-brand-rust-dark text-white text-sm font-semibold cursor-pointer">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('contact-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const res = await window.ldgApi.request('/api/contact', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: document.getElementById('contact-name').value,
+        email: document.getElementById('contact-email').value,
+        subject: document.getElementById('contact-subject').value,
+        message: document.getElementById('contact-message').value,
+      }),
+    });
+    window.ldgApi.toast(res.message, 'success');
+    e.target.reset();
+  } catch (err) {
+    window.ldgApi.toast(err.message, 'error');
+  }
+});
+</script>
+{% endblock %}

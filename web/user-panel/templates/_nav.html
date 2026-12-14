@@ -1,0 +1,5 @@
+<a href="{% url 'user-dashboard' %}" class="block px-3 py-2 rounded-lg {% if active_tab == 'overview' %}bg-brand-navy text-white{% else %}text-slate-700 hover:bg-slate-100{% endif %}">Overview</a>
+<a href="{% url 'user-bookings' %}" class="block px-3 py-2 rounded-lg {% if active_tab == 'bookings' %}bg-brand-navy text-white{% else %}text-slate-700 hover:bg-slate-100{% endif %}">My Bookings &amp; History</a>
+<a href="{% url 'user-notifications' %}" class="block px-3 py-2 rounded-lg {% if active_tab == 'notifications' %}bg-brand-navy text-white{% else %}text-slate-700 hover:bg-slate-100{% endif %}">Notifications</a>
+<a href="{% url 'user-profile' %}" class="block px-3 py-2 rounded-lg {% if active_tab == 'profile' %}bg-brand-navy text-white{% else %}text-slate-700 hover:bg-slate-100{% endif %}">Profile &amp; Security</a>
+<a href="{% url 'public-cars' %}" class="block px-3 py-2 rounded-lg text-brand-rust font-semibold hover:bg-amber-50">+ Book a Car</a>

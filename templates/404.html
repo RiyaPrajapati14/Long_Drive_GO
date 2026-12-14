@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found – LongDriveGo{% endblock %}
+
+{% block content %}
+<section class="max-w-xl mx-auto px-4 py-20 text-center">
+  <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-gold text-white mb-4">404 Not Found</span>
+  <h1 class="text-3xl font-extrabold text-brand-navy mb-3">We Couldn't Find That Page</h1>
+  <p class="text-sm text-slate-600 mb-8">The link you followed may have moved or is no longer available.</p>
+  <div class="flex flex-wrap justify-center gap-3">
+    <a href="{% url 'home' %}" class="px-5 py-2.5 rounded-lg bg-brand-navy text-white text-sm font-semibold hover:bg-brand-navy-dark">Return Home</a>
+    <a href="{% url 'public-cars' %}" class="px-5 py-2.5 rounded-lg bg-brand-rust text-white text-sm font-semibold hover:bg-brand-rust-dark">Browse Fleet</a>
+  </div>
+</section>
+{% endblock %}

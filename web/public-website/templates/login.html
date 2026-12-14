@@ -1,0 +1,51 @@
+{% extends 'auth_base.html' %}
+
+{% block title %}Login – LongDriveGo{% endblock %}
+
+{% block content %}
+<section class="max-w-md mx-auto">
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+    <p class="text-xs font-semibold uppercase tracking-wider text-brand-gold">Account Access</p>
+    <h1 class="text-2xl font-extrabold text-brand-navy mt-1 mb-6">Sign In to LongDriveGo</h1>
+
+    <form id="login-form" class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Username or Email</label>
+        <input id="login-identifier" required autocomplete="username" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Password</label>
+        <input id="login-password" type="password" required autocomplete="current-password" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+      </div>
+      <div class="flex items-center justify-between text-xs">
+        <a href="{% url 'password-reset' %}" class="text-brand-rust font-semibold hover:underline">Forgot password?</a>
+        <a href="{% url 'register' %}" class="text-brand-navy font-semibold hover:underline">Create account</a>
+      </div>
+      <button type="submit" class="w-full py-3 rounded-lg bg-brand-navy hover:bg-brand-navy-dark text-white font-semibold text-sm transition-colors cursor-pointer">
+        Sign In
+      </button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const res = await window.ldgApi.request('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({
+        identifier: document.getElementById('login-identifier').value,
+        password: document.getElementById('login-password').value,
+      }),
+    });
+    const nextUrl = new URLSearchParams(window.location.search).get('next');
+    window.location.href = nextUrl || res.redirect_url || '/dashboard/';
+  } catch (err) {
+    window.ldgApi.toast(err.message, 'error');
+  }
+});
+</script>
+{% endblock %}

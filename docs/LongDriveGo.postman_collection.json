@@ -1,0 +1,148 @@
+{
+  "info": {
+    "name": "LongDriveGo API Collection",
+    "_postman_id": "a7b4f18e-64c0-4a9e-9c61-0123456789ab",
+    "description": "Complete REST API collection for LongDriveGo Car Rental Management System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      { "key": "key", "value": "Authorization", "type": "string" },
+      { "key": "value", "value": "Token {{token}}", "type": "string" },
+      { "key": "in", "value": "header", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+        },
+        {
+          "name": "Contact Inquiry",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"user@example.com\",\n  \"subject\": \"Fleet Inquiry\",\n  \"message\": \"Interested in renting an SUV for 5 days.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/contact"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication & Profile",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"customer1\",\n  \"email\": \"customer1@example.com\",\n  \"first_name\": \"Riya\",\n  \"last_name\": \"Sharma\",\n  \"phone_number\": \"9998887776\",\n  \"password\": \"StrongPass123!\",\n  \"confirm_password\": \"StrongPass123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"customer1\",\n  \"password\": \"StrongPass123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/profile" }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Hubs & Cars",
+      "item": [
+        { "name": "List Hubs", "request": { "method": "GET", "url": "{{baseUrl}}/api/hubs" } },
+        { "name": "List Cars", "request": { "method": "GET", "url": "{{baseUrl}}/api/cars" } },
+        {
+          "name": "Check Car Availability",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/cars/1/availability?pickup_datetime=2026-12-20T10:00:00Z&return_datetime=2026-12-22T10:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings & Handovers",
+      "item": [
+        { "name": "List Bookings", "request": { "method": "GET", "url": "{{baseUrl}}/api/bookings" } },
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"car\": 1,\n  \"pickup_hub\": 1,\n  \"dropoff_hub\": 1,\n  \"pickup_datetime\": \"2026-12-20T10:00:00Z\",\n  \"return_datetime\": \"2026-12-22T10:00:00Z\"\n}"
+            },
+            "url": "{{baseUrl}}/api/bookings"
+          }
+        },
+        { "name": "Approve Booking", "request": { "method": "POST", "url": "{{baseUrl}}/api/bookings/1/approve" } },
+        { "name": "Cancel Booking", "request": { "method": "POST", "url": "{{baseUrl}}/api/bookings/1/cancel" } },
+        { "name": "Staff Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/api/staff/dashboard" } },
+        {
+          "name": "Record Pickup Handover",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking\": 1,\n  \"mileage\": 12000,\n  \"fuel_level\": 100,\n  \"vehicle_condition\": \"Clean exterior and cabin\"\n}"
+            },
+            "url": "{{baseUrl}}/api/handovers/pickup"
+          }
+        },
+        {
+          "name": "Record Return Handover",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking\": 1,\n  \"mileage\": 12350,\n  \"fuel_level\": 90,\n  \"vehicle_condition\": \"Returned in good condition\",\n  \"additional_charges\": \"0.00\"\n}"
+            },
+            "url": "{{baseUrl}}/api/handovers/return"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Web Admin",
+      "item": [
+        { "name": "Admin Dashboard KPIs", "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/dashboard" } },
+        { "name": "Export Bookings CSV", "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/reports/export" } },
+        { "name": "Get System Settings", "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/settings" } },
+        { "name": "List Users", "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/users" } }
+      ]
+    }
+  ]
+}

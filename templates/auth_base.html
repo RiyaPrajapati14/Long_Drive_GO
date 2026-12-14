@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}LongDriveGo – Account Access{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col justify-center bg-gradient-to-br from-brand-navy via-brand-navy-dark to-slate-900 text-slate-900 antialiased px-4 py-10">
+  <div class="w-full max-w-xl mx-auto">
+    <div class="flex items-center justify-center gap-3 mb-6 text-white">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-gold text-white font-bold text-lg tracking-tight">
+        LD
+      </span>
+      <div class="leading-tight">
+        <span class="block text-xl font-bold tracking-wide">LongDriveGo</span>
+        <span class="block text-[11px] text-amber-200/90 uppercase tracking-widest">Car Rental Platform</span>
+      </div>
+    </div>
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <script src="{% static 'shared-ui/js/api.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

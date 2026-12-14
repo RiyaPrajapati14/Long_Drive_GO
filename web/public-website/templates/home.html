@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+
+{% block title %}LongDriveGo – Drive Your Way{% endblock %}
+
+{% block content %}
+<section class="bg-gradient-to-br from-brand-navy via-brand-navy-dark to-slate-900 text-white py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-gold text-white mb-4">
+          Trusted Nationwide Hubs
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+          Reliable Vehicles, Seamless Hub Handovers, Smart Fleet Control.
+        </h1>
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl">
+          Book well-maintained hatchbacks, sedans, SUVs, and luxury cars across LongDriveGo rental hubs with transparent daily pricing and zero hidden surprises.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="{% url 'public-cars' %}" class="px-6 py-3 rounded-lg font-semibold bg-brand-rust hover:bg-brand-rust-dark text-white shadow transition-colors">
+            Browse All Cars
+          </a>
+          <a href="{% url 'public-hubs' %}" class="px-6 py-3 rounded-lg font-semibold bg-white text-brand-navy hover:bg-slate-100 shadow transition-colors">
+            Explore Rental Hubs
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-white text-slate-900 rounded-2xl shadow-xl p-6 border border-slate-200">
+          <h2 class="text-lg font-bold text-brand-navy mb-4">Find Available Cars</h2>
+          <form id="hero-search-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Pickup Hub</label>
+              <select id="hero-hub" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+                <option value="">All Active Hubs</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Pickup Date &amp; Time</label>
+                <input id="hero-pickup" type="datetime-local" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Return Date &amp; Time</label>
+                <input id="hero-return" type="datetime-local" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1">Vehicle Category</label>
+              <select id="hero-category" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+                <option value="">Any Category</option>
+                <option value="hatchback">Hatchback</option>
+                <option value="sedan">Sedan</option>
+                <option value="suv">SUV</option>
+                <option value="mpv">MPV</option>
+                <option value="luxury">Luxury</option>
+                <option value="electric">Electric</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-lg font-semibold bg-brand-navy hover:bg-brand-navy-dark text-white transition-colors cursor-pointer">
+              Search Available Fleet
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-brand-gold">Featured Vehicles</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-brand-navy">Ready for Your Next Drive</h2>
+    </div>
+    <a href="{% url 'public-cars' %}" class="text-sm font-semibold text-brand-rust hover:underline">View full fleet &rarr;</a>
+  </div>
+  <div id="featured-cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <p class="text-sm text-slate-500 col-span-full">Loading vehicles...</p>
+  </div>
+</section>
+
+<section class="bg-white border-y border-slate-200 py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-xs font-semibold uppercase tracking-wider text-brand-gold">How It Works</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-brand-navy mt-1">Three Simple Steps to Hit the Road</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-xl p-6 bg-slate-50 border border-slate-200">
+        <div class="w-10 h-10 rounded-lg bg-brand-navy text-white flex items-center justify-center font-bold mb-4">01</div>
+        <h3 class="text-lg font-bold text-brand-navy mb-2">Search &amp; Compare</h3>
+        <p class="text-sm text-slate-600">Select your pickup hub, rental window, and vehicle class with real-time conflict checking.</p>
+      </div>
+      <div class="rounded-xl p-6 bg-slate-50 border border-slate-200">
+        <div class="w-10 h-10 rounded-lg bg-brand-gold text-white flex items-center justify-center font-bold mb-4">02</div>
+        <h3 class="text-lg font-bold text-brand-navy mb-2">Reserve Instantly</h3>
+        <p class="text-sm text-slate-600">Submit your booking in seconds and track approval and trip notifications from your User Panel.</p>
+      </div>
+      <div class="rounded-xl p-6 bg-slate-50 border border-slate-200">
+        <div class="w-10 h-10 rounded-lg bg-brand-rust text-white flex items-center justify-center font-bold mb-4">03</div>
+        <h3 class="text-lg font-bold text-brand-navy mb-2">Smooth Hub Handover</h3>
+        <p class="text-sm text-slate-600">Our hub staff verifies mileage, fuel level, and condition at pickup and drop-off for total clarity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-brand-gold">Our Network</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-brand-navy">Active Rental Hubs</h2>
+    </div>
+    <a href="{% url 'public-hubs' %}" class="text-sm font-semibold text-brand-rust hover:underline">See all hubs &rarr;</a>
+  </div>
+  <div id="home-hubs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <p class="text-sm text-slate-500 col-span-full">Loading rental hubs...</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const esc = window.ldgApi.escapeHtml;
+  const hubSelect = document.getElementById('hero-hub');
+  const hubsGrid = document.getElementById('home-hubs-grid');
+  const carsGrid = document.getElementById('featured-cars-grid');
+
+  try {
+    const hubs = await window.ldgApi.request('/api/hubs');
+    hubs.forEach((h) => {
+      const opt = document.createElement('option');
+      opt.value = h.id;
+      opt.textContent = `${h.name} (${h.city})`;
+      hubSelect.appendChild(opt);
+    });
+    if (!hubs.length) {
+      hubsGrid.innerHTML = '<p class="text-sm text-slate-500 col-span-full">No active hubs configured yet.</p>';
+    } else {
+      hubsGrid.innerHTML = hubs.slice(0, 3).map((h) => `
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-brand-gold uppercase tracking-wider">${esc(h.code)}</span>
+            <h3 class="text-lg font-bold text-brand-navy mt-1">${esc(h.name)}</h3>
+            <p class="text-sm text-slate-600 mt-1">${esc(h.address_line1)}, ${esc(h.city)}, ${esc(h.state)}</p>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+            <span class="text-slate-600">${esc(h.phone_number)}</span>
+            <span class="text-brand-navy">${h.active_cars_count} cars ready</span>
+          </div>
+        </div>
+      `).join('');
+    }
+  } catch (err) {
+    hubsGrid.innerHTML = `<p class="text-sm text-brand-rust col-span-full">${esc(err.message)}</p>`;
+  }
+
+  try {
+    const cars = await window.ldgApi.request('/api/cars?status=available');
+    if (!cars.length) {
+      carsGrid.innerHTML = '<p class="text-sm text-slate-500 col-span-full">No vehicles available yet. Check back soon.</p>';
+    } else {
+      carsGrid.innerHTML = cars.slice(0, 6).map((c) => `
+        <article class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200 flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <div class="h-44 bg-slate-100 flex items-center justify-center overflow-hidden">
+              ${c.image_url
+                ? `<img src="${esc(c.image_url)}" alt="${esc(c.make)} ${esc(c.model)}" class="w-full h-full object-cover">`
+                : `<div class="text-center px-4"><span class="text-3xl font-extrabold text-brand-navy/30">${esc(c.make)}</span><p class="text-xs text-slate-400 mt-1 uppercase">${esc(c.category)}</p></div>`}
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-brand-gold">${esc(c.category)}</span>
+                  <h3 class="text-lg font-bold text-brand-navy">${esc(c.year)} ${esc(c.make)} ${esc(c.model)}</h3>
+                </div>
+                ${window.ldgApi.statusBadge(c.status)}
+              </div>
+              <p class="text-xs text-slate-500 mt-1">${esc(c.hub_name)} &bull; ${esc(c.hub_city)}</p>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs text-slate-600">
+                <span class="px-2 py-1 rounded bg-slate-100 capitalize">${esc(c.transmission)}</span>
+                <span class="px-2 py-1 rounded bg-slate-100 capitalize">${esc(c.fuel_type)}</span>
+                <span class="px-2 py-1 rounded bg-slate-100">${c.seating_capacity} seats</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-5 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <span class="text-lg font-extrabold text-brand-navy">${window.ldgApi.formatCurrency(c.daily_rate)}</span>
+              <span class="text-xs text-slate-500">/ day</span>
+            </div>
+            <a href="/cars/${c.id}/" class="px-4 py-2 rounded-lg text-sm font-semibold bg-brand-rust hover:bg-brand-rust-dark text-white transition-colors">
+              Book Now
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+  } catch (err) {
+    carsGrid.innerHTML = `<p class="text-sm text-brand-rust col-span-full">${esc(err.message)}</p>`;
+  }
+
+  document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    const hub = document.getElementById('hero-hub').value;
+    const pickup = document.getElementById('hero-pickup').value;
+    const ret = document.getElementById('hero-return').value;
+    const cat = document.getElementById('hero-category').value;
+    if (hub) params.set('hub', hub);
+    if (pickup) params.set('pickup_datetime', pickup);
+    if (ret) params.set('return_datetime', ret);
+    if (cat) params.set('category', cat);
+    window.location.href = `/cars/?${params.toString()}`;
+  });
+});
+</script>
+{% endblock %}

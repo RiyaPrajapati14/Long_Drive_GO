@@ -1,0 +1,117 @@
+{% extends 'shared-ui/components/panel_shell.html' %}
+
+{% block title %}User Dashboard – LongDriveGo{% endblock %}
+{% block panel_badge %}Customer Portal{% endblock %}
+{% block panel_nav %}{% include 'user-panel/templates/_nav.html' with active_tab='overview' %}{% endblock %}
+
+{% block panel_content %}
+<div class="space-y-6">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-extrabold text-brand-navy">Welcome Back, {{ request.user.first_name|default:request.user.username }}</h1>
+      <p class="text-sm text-slate-600">Track your reservations, active trips, and account updates.</p>
+    </div>
+    <a href="{% url 'public-cars' %}" class="px-4 py-2.5 rounded-lg bg-brand-rust hover:bg-brand-rust-dark text-white text-sm font-semibold">
+      Reserve a Vehicle
+    </a>
+  </div>
+
+  <div id="user-stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm"><p class="text-xs text-slate-500 uppercase">Total Bookings</p><p id="st-total" class="text-2xl font-extrabold text-brand-navy mt-1">0</p></div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm"><p class="text-xs text-slate-500 uppercase">Pending / Approved</p><p id="st-upcoming" class="text-2xl font-extrabold text-brand-gold mt-1">0</p></div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm"><p class="text-xs text-slate-500 uppercase">Active / Completed</p><p id="st-done" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p></div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm"><p class="text-xs text-slate-500 uppercase">Total Spend</p><p id="st-spend" class="text-2xl font-extrabold text-brand-navy mt-1">₹0.00</p></div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-brand-navy">Recent Bookings</h2>
+        <a href="{% url 'user-bookings' %}" class="text-xs font-semibold text-brand-rust hover:underline">View all</a>
+      </div>
+      <div id="recent-bookings-list" class="space-y-3 text-sm text-slate-600">Loading...</div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-brand-navy">Recent Notifications</h2>
+        <a href="{% url 'user-notifications' %}" class="text-xs font-semibold text-brand-rust hover:underline">Manage</a>
+      </div>
+      <div id="recent-notifs-list" class="space-y-3 text-sm text-slate-600">Loading...</div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-lg font-bold text-brand-navy">Available Vehicles to Reserve</h2>
+      <a href="{% url 'public-cars' %}" class="text-xs font-semibold text-brand-rust hover:underline">Browse all &rarr;</a>
+    </div>
+    <div id="user-available-cars" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-600">Loading...</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const esc = window.ldgApi.escapeHtml;
+  try {
+    const [stats, bookings, notifs, cars] = await Promise.all([
+      window.ldgApi.request('/api/bookings/stats'),
+      window.ldgApi.request('/api/bookings'),
+      window.ldgApi.request('/api/notifications'),
+      window.ldgApi.request('/api/cars?status=available'),
+    ]);
+    document.getElementById('st-total').textContent = stats.total;
+    document.getElementById('st-upcoming').textContent = stats.pending + stats.approved;
+    document.getElementById('st-done').textContent = stats.active + stats.completed;
+    document.getElementById('st-spend').textContent = window.ldgApi.formatCurrency(stats.total_spend);
+
+    const bEl = document.getElementById('recent-bookings-list');
+    bEl.innerHTML = bookings.length
+      ? bookings.slice(0, 4).map((b) => `
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-brand-navy">${esc(b.booking_reference)} &bull; ${esc(b.car_label)}</p>
+              <p class="text-xs text-slate-500">${window.ldgApi.formatDateTime(b.pickup_datetime)} &rarr; ${esc(b.pickup_hub_name)}</p>
+            </div>
+            <div class="text-right">
+              ${window.ldgApi.statusBadge(b.status)}
+              <p class="text-xs font-bold text-brand-navy mt-1">${window.ldgApi.formatCurrency(b.total_price)}</p>
+            </div>
+          </div>
+        `).join('')
+      : '<p class="text-slate-500">No bookings yet.</p>';
+
+    const nEl = document.getElementById('recent-notifs-list');
+    nEl.innerHTML = notifs.length
+      ? notifs.slice(0, 4).map((n) => `
+          <div class="p-3 rounded-lg border ${n.is_read ? 'bg-white border-slate-200' : 'bg-amber-50 border-amber-200'}">
+            <p class="font-semibold text-brand-navy text-xs">${esc(n.title)}</p>
+            <p class="text-xs text-slate-600 mt-0.5">${esc(n.message)}</p>
+          </div>
+        `).join('')
+      : '<p class="text-slate-500">No notifications yet.</p>';
+
+    const cEl = document.getElementById('user-available-cars');
+    cEl.innerHTML = cars.length
+      ? cars.slice(0, 3).map((c) => `
+          <div class="rounded-lg border border-slate-200 p-4 bg-slate-50 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-semibold uppercase text-brand-gold">${esc(c.category)}</span>
+              <p class="font-bold text-brand-navy">${esc(c.year)} ${esc(c.make)} ${esc(c.model)}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${esc(c.hub_name)}</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <span class="font-bold text-brand-navy">${window.ldgApi.formatCurrency(c.daily_rate)}/d</span>
+              <a href="/cars/${c.id}/" class="px-3 py-1 rounded-md bg-brand-rust text-white text-xs font-semibold">Book</a>
+            </div>
+          </div>
+        `).join('')
+      : '<p class="text-slate-500 col-span-full">No vehicles currently available.</p>';
+  } catch (err) {
+    window.ldgApi.toast(err.message, 'error');
+  }
+});
+</script>
+{% endblock %}

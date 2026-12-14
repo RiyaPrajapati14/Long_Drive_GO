@@ -14,21 +14,35 @@
       </div>
 
       <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-amber-200 mb-3">Platform</h3>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-amber-200 mb-3">Explore</h3>
         <ul class="space-y-2 text-sm text-slate-200/90">
-          <li><a href="{% url 'home' %}" class="hover:text-white transition-colors">Public Website</a></li>
-          <li><a href="/admin/" class="hover:text-white transition-colors">Web Admin</a></li>
-          <li><a href="/api/health" class="hover:text-white transition-colors">API Health Check</a></li>
+          <li><a href="{% url 'public-cars' %}" class="hover:text-white transition-colors">Browse Fleet</a></li>
+          <li><a href="{% url 'public-hubs' %}" class="hover:text-white transition-colors">Rental Hubs</a></li>
+          <li><a href="{% url 'public-about' %}" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="{% url 'public-contact' %}" class="hover:text-white transition-colors">Contact Support</a></li>
         </ul>
       </div>
 
       <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-amber-200 mb-3">System Status</h3>
-        <p class="text-sm text-slate-200/90 mb-2">Backend: Django + PostgreSQL</p>
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-amber-200">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-amber-200 mb-3">Portals &amp; Health</h3>
+        <ul class="space-y-2 text-sm text-slate-200/90 mb-3">
+          {% if request.user.is_authenticated %}
+            <li><a href="{% url 'user-dashboard' %}" class="hover:text-white transition-colors">Customer Dashboard</a></li>
+            {% if request.user.is_superuser or request.user.role == 'staff' or request.user.role == 'admin' %}
+            <li><a href="{% url 'staff-dashboard' %}" class="hover:text-white transition-colors">Staff Handover Panel</a></li>
+            {% endif %}
+            {% if request.user.is_superuser or request.user.role == 'admin' %}
+            <li><a href="{% url 'admin-dashboard' %}" class="hover:text-white transition-colors">Web Admin Console</a></li>
+            {% endif %}
+          {% else %}
+            <li><a href="{% url 'login' %}" class="hover:text-white transition-colors">Sign In</a></li>
+            <li><a href="{% url 'register' %}" class="hover:text-white transition-colors">Create Account</a></li>
+          {% endif %}
+        </ul>
+        <a href="/api/health" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-amber-200 hover:bg-white/20 transition-colors">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          Week 1 Foundation Active
-        </span>
+          API Health Check
+        </a>
       </div>
     </div>
 

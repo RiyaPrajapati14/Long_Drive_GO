@@ -1,0 +1,92 @@
+{% extends 'auth_base.html' %}
+
+{% block title %}Register – LongDriveGo{% endblock %}
+
+{% block content %}
+<section class="max-w-xl mx-auto">
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+    <p class="text-xs font-semibold uppercase tracking-wider text-brand-gold">Join LongDriveGo</p>
+    <h1 class="text-2xl font-extrabold text-brand-navy mt-1 mb-6">Create Customer Account</h1>
+
+    <form id="register-form" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">First Name</label>
+          <input id="reg-first" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Last Name</label>
+          <input id="reg-last" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Username</label>
+          <input id="reg-username" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Email</label>
+          <input id="reg-email" type="email" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Phone Number</label>
+          <input id="reg-phone" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Driver License #</label>
+          <input id="reg-license" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Address</label>
+        <input id="reg-address" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Password</label>
+          <input id="reg-password" type="password" minlength="8" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Confirm Password</label>
+          <input id="reg-confirm" type="password" minlength="8" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-navy">
+        </div>
+      </div>
+      <button type="submit" class="w-full py-3 rounded-lg bg-brand-rust hover:bg-brand-rust-dark text-white font-semibold text-sm transition-colors cursor-pointer">
+        Register &amp; Continue
+      </button>
+      <p class="text-xs text-center text-slate-600">
+        Already registered? <a href="{% url 'login' %}" class="text-brand-navy font-semibold hover:underline">Sign in here</a>
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('register-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    const res = await window.ldgApi.request('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({
+        first_name: document.getElementById('reg-first').value,
+        last_name: document.getElementById('reg-last').value,
+        username: document.getElementById('reg-username').value,
+        email: document.getElementById('reg-email').value,
+        phone_number: document.getElementById('reg-phone').value,
+        driver_license_number: document.getElementById('reg-license').value,
+        address: document.getElementById('reg-address').value,
+        password: document.getElementById('reg-password').value,
+        confirm_password: document.getElementById('reg-confirm').value,
+      }),
+    });
+    window.location.href = res.redirect_url || '/dashboard/';
+  } catch (err) {
+    window.ldgApi.toast(err.message, 'error');
+  }
+});
+</script>
+{% endblock %}

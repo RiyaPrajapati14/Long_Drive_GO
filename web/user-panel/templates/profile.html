@@ -1,0 +1,117 @@
+{% extends 'shared-ui/components/panel_shell.html' %}
+
+{% block title %}Profile &amp; Settings – LongDriveGo{% endblock %}
+{% block panel_badge %}Customer Portal{% endblock %}
+{% block panel_nav %}{% include 'user-panel/templates/_nav.html' with active_tab='profile' %}{% endblock %}
+
+{% block panel_content %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <form id="profile-form" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+    <h1 class="text-xl font-extrabold text-brand-navy">Profile Information</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">First Name</label>
+        <input id="p-first" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Last Name</label>
+        <input id="p-last" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      </div>
+    </div>
+    <div>
+      <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Email</label>
+      <input id="p-email" type="email" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Phone Number</label>
+      <input id="p-phone" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Driver License #</label>
+      <input id="p-license" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Address</label>
+      <textarea id="p-address" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+    </div>
+    <button type="submit" class="px-5 py-2.5 rounded-lg bg-brand-navy hover:bg-brand-navy-dark text-white text-sm font-semibold cursor-pointer">
+      Save Profile
+    </button>
+  </form>
+
+  <form id="password-form" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4 h-fit">
+    <h2 class="text-xl font-extrabold text-brand-navy">Change Password</h2>
+    <div>
+      <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Current Password</label>
+      <input id="pw-current" type="password" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">New Password</label>
+      <input id="pw-new" type="password" minlength="8" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <div>
+      <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Confirm New Password</label>
+      <input id="pw-confirm" type="password" minlength="8" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+    </div>
+    <button type="submit" class="px-5 py-2.5 rounded-lg bg-brand-rust hover:bg-brand-rust-dark text-white text-sm font-semibold cursor-pointer">
+      Update Password
+    </button>
+  </form>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const p = await window.ldgApi.request('/api/auth/profile');
+    document.getElementById('p-first').value = p.first_name || '';
+    document.getElementById('p-last').value = p.last_name || '';
+    document.getElementById('p-email').value = p.email || '';
+    document.getElementById('p-phone').value = p.phone_number || '';
+    document.getElementById('p-license').value = p.driver_license_number || '';
+    document.getElementById('p-address').value = p.address || '';
+  } catch (err) {
+    window.ldgApi.toast(err.message, 'error');
+  }
+
+  document.getElementById('profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await window.ldgApi.request('/api/auth/profile', {
+        method: 'PATCH',
+        body: JSON.stringify({
+          first_name: document.getElementById('p-first').value,
+          last_name: document.getElementById('p-last').value,
+          email: document.getElementById('p-email').value,
+          phone_number: document.getElementById('p-phone').value,
+          driver_license_number: document.getElementById('p-license').value,
+          address: document.getElementById('p-address').value,
+        }),
+      });
+      window.ldgApi.toast('Profile updated successfully.', 'success');
+    } catch (err) {
+      window.ldgApi.toast(err.message, 'error');
+    }
+  });
+
+  document.getElementById('password-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const res = await window.ldgApi.request('/api/auth/change-password', {
+        method: 'POST',
+        body: JSON.stringify({
+          current_password: document.getElementById('pw-current').value,
+          new_password: document.getElementById('pw-new').value,
+          confirm_password: document.getElementById('pw-confirm').value,
+        }),
+      });
+      window.ldgApi.toast(res.message, 'success');
+      e.target.reset();
+    } catch (err) {
+      window.ldgApi.toast(err.message, 'error');
+    }
+  });
+});
+</script>
+{% endblock %}

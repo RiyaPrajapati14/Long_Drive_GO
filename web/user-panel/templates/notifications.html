@@ -1,0 +1,76 @@
+{% extends 'shared-ui/components/panel_shell.html' %}
+
+{% block title %}Notifications – LongDriveGo{% endblock %}
+{% block panel_badge %}Customer Portal{% endblock %}
+{% block panel_nav %}{% include 'user-panel/templates/_nav.html' with active_tab='notifications' %}{% endblock %}
+
+{% block panel_content %}
+<div class="space-y-5">
+  <div class="flex items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-extrabold text-brand-navy">Notifications</h1>
+      <p class="text-sm text-slate-600">Stay informed about booking approvals, pickups, and returns.</p>
+    </div>
+    <button id="mark-all-read-btn" type="button" class="px-4 py-2 rounded-lg bg-brand-navy hover:bg-brand-navy-dark text-white text-xs font-semibold cursor-pointer">
+      Mark All Read
+    </button>
+  </div>
+
+  <div id="notifications-list" class="space-y-3">
+    <p class="text-sm text-slate-500">Loading notifications...</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const esc = window.ldgApi.escapeHtml;
+  const listEl = document.getElementById('notifications-list');
+
+  async function loadNotifications() {
+    try {
+      const items = await window.ldgApi.request('/api/notifications');
+      if (!items.length) {
+        listEl.innerHTML = '<div class="bg-white rounded-xl p-8 text-center border border-slate-200 text-sm text-slate-500">No notifications yet.</div>';
+        return;
+      }
+      listEl.innerHTML = items.map((n) => `
+        <div class="rounded-xl p-4 border shadow-sm flex items-start justify-between gap-4 ${n.is_read ? 'bg-white border-slate-200' : 'bg-amber-50 border-amber-200'}">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-gold">${esc(n.category)}</span>
+            <h2 class="text-sm font-bold text-brand-navy">${esc(n.title)}</h2>
+            <p class="text-sm text-slate-600 mt-1">${esc(n.message)}</p>
+            <p class="text-xs text-slate-400 mt-2">${window.ldgApi.formatDateTime(n.created_at)}</p>
+          </div>
+          ${!n.is_read ? `<button type="button" onclick="window.markNotifRead(${n.id})" class="px-3 py-1.5 rounded-lg bg-brand-navy text-white text-xs font-semibold shrink-0 cursor-pointer">Mark Read</button>` : '<span class="text-xs text-slate-400">Read</span>'}
+        </div>
+      `).join('');
+    } catch (err) {
+      listEl.innerHTML = `<p class="text-sm text-brand-rust">${esc(err.message)}</p>`;
+    }
+  }
+
+  window.markNotifRead = async (id) => {
+    try {
+      await window.ldgApi.request(`/api/notifications/${id}/read`, { method: 'POST' });
+      loadNotifications();
+    } catch (err) {
+      window.ldgApi.toast(err.message, 'error');
+    }
+  };
+
+  document.getElementById('mark-all-read-btn').addEventListener('click', async () => {
+    try {
+      await window.ldgApi.request('/api/notifications/read-all', { method: 'POST' });
+      window.ldgApi.toast('All notifications marked as read.', 'success');
+      loadNotifications();
+    } catch (err) {
+      window.ldgApi.toast(err.message, 'error');
+    }
+  });
+
+  loadNotifications();
+});
+</script>
+{% endblock %}
