@@ -1,0 +1,40 @@
+<footer class="bg-brand-navy text-slate-100 mt-auto border-t-4 border-brand-gold">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-brand-gold text-white font-bold text-sm">
+            LD
+          </span>
+          <span class="text-lg font-bold tracking-wide">LongDriveGo</span>
+        </div>
+        <p class="text-sm text-slate-200/90 leading-relaxed max-w-sm">
+          Centralized car rental management platform connecting customers, rental hubs, and fleet operations seamlessly.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-amber-200 mb-3">Platform</h3>
+        <ul class="space-y-2 text-sm text-slate-200/90">
+          <li><a href="{% url 'home' %}" class="hover:text-white transition-colors">Public Website</a></li>
+          <li><a href="/admin/" class="hover:text-white transition-colors">Web Admin</a></li>
+          <li><a href="/api/health" class="hover:text-white transition-colors">API Health Check</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-amber-200 mb-3">System Status</h3>
+        <p class="text-sm text-slate-200/90 mb-2">Backend: Django + PostgreSQL</p>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-amber-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Week 1 Foundation Active
+        </span>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+      <p>&copy; 2026 LongDriveGo Car Rental Management System. All rights reserved.</p>
+      <p>Built with Django, PostgreSQL &amp; Tailwind CSS</p>
+    </div>
+  </div>
+</footer>

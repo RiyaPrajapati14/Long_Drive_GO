@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@source "../../templates/**/*.html";
+@source "../../web/**/*.html";
+@source "../../web/**/*.js";
+@source "../../static/js/**/*.js";
+
+@theme {
+  --color-brand-navy: #0E4D47;
+  --color-brand-navy-dark: #093632;
+  --color-brand-gold: #8C6A1F;
+  --color-brand-gold-light: #F6EFE0;
+  --color-brand-rust: #B4552B;
+  --color-brand-rust-dark: #93421E;
+}
